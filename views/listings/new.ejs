@@ -1,34 +1,51 @@
        <% layout("/layouts/boilerplate") %>
+       
        <div class="row">
         <div class="col-8 offset-2">
         <br><br>
        <h3>Create a new Listing</h3>
-       <form method="POST" action="/listings">
+       <form method="POST" action="/listings" novalidate data-bs-validate="valid">
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
-            <input type="text" name="listing[title]" placeholder="Add a catchy title" class="form-control">
+            <input type="text" name="listing[title]" placeholder="Add a catchy title" class="form-control" required>
+            <div class="invalid-feedback">
+                    Please enter a Title.
+                </div>
+                <div class="valid-feedback">Good Title</div>
         </div>
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]" type="text" id=""  class="form-control"></textarea>
+            <textarea name="listing[description]" type="text" rows="6" cols="40"  class="form-control" required></textarea>
+            <div class="invalid-feedback">
+                    Please Describe your listings.
+                </div>
         </div>
         <div class="mb-3">
             <label for="image" class="form-label">Image</label>
-            <input type="text" placeholder="enter URL/Link" name="listing[image]" class="form-control">
+            <input type="url" placeholder="enter URL/Link" name="listing[image]" class="form-control">
         </div>
         <div class="row">
             <div class="mb-3 col-4"> 
                 <label for="price" class="form-label">Price</label>
-                <input type="text" placeholder="1200" name="listing[price]" class="form-control">
+                <input type="number" placeholder="1200" name="listing[price]" class="form-control" min="1" required>
+                <div class="invalid-feedback">
+                    Enter your price.
+                </div>
             </div>
             <div class="mb-3 col-8"> 
                 <label for="country" class="form-label">Country</label>
-                <input type="text" placeholder="India" name="listing[country]" class="form-control">
+                <input type="text" placeholder="India" name="listing[country]" class="form-control" required>
+                <div class="invalid-feedback">
+                    Enter your country.
+                </div>
             </div>
          </div>
         <div class="mb-3"> 
             <label for="location" class="form-label">Location</label>
-            <input type="text" name="listing[location]" placeholder="Pune,Maharashtra" class="form-control">
+            <input type="text" name="listing[location]" placeholder="Pune,Maharashtra" class="form-control" required>
+            <div class="invalid-feedback">
+                    Please enter a location.
+                </div>
         </div>
         <br><br>
         <button class="btn btn-dark add-btn">Add</button> 
